@@ -1,0 +1,55 @@
+# ============================================
+# UnseenNet .gitignore
+# ============================================
+
+# ---- Dataset (never upload CICIDS2017 or processed data) ----
+data/
+*.csv
+*.zip
+*.pkl
+*.npy
+*.npz
+*.parquet
+
+# ---- Saved models and scalers ----
+# Large and reproducible from the code. Remove these lines
+# if the team decides to share a small final model for the demo.
+models/
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.joblib
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Virtual environments ----
+venv/
+.venv/
+env/
+
+# ---- Jupyter / Colab ----
+.ipynb_checkpoints/
+
+# ---- Training logs ----
+logs/
+runs/
+
+# ---- Streamlit secrets ----
+.streamlit/secrets.toml
+
+# ---- Environment / secret files ----
+.env
+
+# ---- Editors and OS files ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
