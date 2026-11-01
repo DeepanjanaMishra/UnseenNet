@@ -28,6 +28,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
+# ---- Frontend build and dependencies ----
+node_modules/
+dist/
+
 # ---- Virtual environments ----
 venv/
 .venv/
