@@ -2,7 +2,7 @@ import os
 import pandas as pd
 
 # ---- Settings: change these paths if your folders are different ----
-RAW_FOLDER = os.path.join("MachineLearningCSV", "MachineLearningCVE")
+RAW_FOLDER = os.path.join("data", "raw", "MachineLearningCVE")
 OUTPUT_FOLDER = os.path.join("data", "interim")
 OUTPUT_FILE = os.path.join(OUTPUT_FOLDER, "merged.pkl")
 
