@@ -1,6 +1,3 @@
-#UnseenNet - Step 4: load the saved model and test it (no training)
-# Safe to run as many times as you want, e.g. in front of the teacher.
- 
 import os
 import json
 import numpy as np
@@ -172,4 +169,3 @@ plt.savefig(os.path.join(RESULTS, "roc_curve.png"), dpi=150)
 plt.close()
  
 print("\nTesting done. Results saved to", RESULTS)
- 
