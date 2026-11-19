@@ -5,7 +5,7 @@ live network traffic bursts to Laptop 1's UnseenNet backend and see real-time
 Autoencoder (64-32-16) predictions.
 
 Usage on Laptop 2:
-    python 07_live_traffic_sender.py http://10.12.21.83:8000
+    python 07_live_traffic_sender.py http://ipconfig:8000
 """
 
 import json
@@ -13,7 +13,7 @@ import sys
 import urllib.request
 
 
-DEFAULT_SERVER = "http://10.12.21.83:8000"
+DEFAULT_SERVER = "http://ipconfig:8000"
 
 
 def send_burst(server_url: str, mode: str, count: int = 5) -> None:
