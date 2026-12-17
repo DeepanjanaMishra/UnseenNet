@@ -1,24 +1,36 @@
 # UnseenNet
 
-UnseenNet contains a React/Vite frontend, four unchanged Python data preparation and ML scripts, and a separate FastAPI inference wrapper in `backend/`.
+An autoencoder-based anomaly detection system for detecting previously unseen network attacks.
 
-## Run locally
+## About
 
-Generate trained artifacts first; the API will not produce predictions until the model, scaler, feature metadata, and threshold exist. See [backend/README.md](backend/README.md) for data placement and pipeline commands.
+UnseenNet trains an autoencoder only on normal network traffic. When a new network flow cannot be reconstructed well, it is flagged as a possible attack. Since no attack data is used during training, the model is tested on attacks it has never seen.
 
-Start the API from the repository root:
+The project uses the [CICIDS2017](https://www.unb.ca/cic/datasets/ids-2017.html) dataset and compares the autoencoder with an Isolation Forest baseline.
 
-```powershell
-python -m pip install -r backend/requirements.txt
-python -m uvicorn main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+## Tech Stack
+
+Python, PyTorch, scikit-learn, pandas, FastAPI, React
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+
+python 01_merge_data.py
+python 02_preprocess.py
+python 03_train_autoencoder.py
+python 04_test.py
 ```
 
-In a second terminal, start the frontend:
+Place the CICIDS2017 CSV files in `data/raw/MachineLearningCVE/` before running.
 
-```powershell
-npm install
-Copy-Item .env.example .env
-npm run dev
-```
+## Results
 
-The frontend posts CSV uploads to `POST {VITE_API_BASE_URL}/analyze`. The API uses the saved model and returns the actual validation-derived threshold and per-row reconstruction errors. Missing artifacts are reported as HTTP 503; no predictions are fabricated. Local CORS is configured for `http://localhost:5173` and `http://127.0.0.1:5173`.
+| Model | Recall | False Positive Rate | ROC-AUC |
+|---|---|---|---|
+| Autoencoder | 56.6% | 0.98% | 0.869 |
+| Isolation Forest | 6.6% | 0.98% | 0.782 |
+
+## Team
+Department of CSE, Bennett University
